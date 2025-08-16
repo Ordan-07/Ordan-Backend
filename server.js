@@ -24,7 +24,12 @@ connectCloudinary()
 // middlewares
 app.use(express.json())
 app.use(cors({
-    origin: ['http://localhost:3000', 'http://localhost:5173', 'https://ordan-frontend.vercel.app', 'https://*.vercel.app'],
+    origin: [
+        'http://localhost:3000', 
+        'http://localhost:5173', 
+        'https://ordan-frontend.vercel.app',
+        /^https:\/\/.*\.vercel\.app$/
+    ],
     credentials: true
 }))
 
