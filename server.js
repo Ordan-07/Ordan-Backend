@@ -14,6 +14,7 @@ import videoSettingsRouter from './routes/videoSettingsRoute.js';
 import emailRouter from './routes/emailRoute.js';
 import walletRouter from './routes/walletRoute.js';
 import path from 'path';
+
 // App Config
 const app = express()
 const port = process.env.PORT || 4000
@@ -22,7 +23,10 @@ connectCloudinary()
 
 // middlewares
 app.use(express.json())
-app.use(cors())
+app.use(cors({
+    origin: ['http://localhost:3000', 'http://localhost:5173', 'https://ordan-frontend.vercel.app', 'https://*.vercel.app'],
+    credentials: true
+}))
 
 // api endpoints
 app.use('/api/user',userRouter)
