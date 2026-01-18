@@ -13,6 +13,7 @@ import reviewRouter from './routes/reviewRoute.js';
 import videoSettingsRouter from './routes/videoSettingsRoute.js';
 import emailRouter from './routes/emailRoute.js';
 import walletRouter from './routes/walletRoute.js';
+import contactSubmissionRouter from './routes/contactSubmissionRoute.js';
 import path from 'path';
 
 // App Config
@@ -46,6 +47,7 @@ app.use('/api/review', reviewRouter);
 app.use('/api/video', videoSettingsRouter);
 app.use('/api/email', emailRouter);
 app.use('/api/wallet', walletRouter);
+app.use('/api/contact', contactSubmissionRouter);
 app.use('/uploads', express.static(path.join(path.resolve(), 'uploads')));
 
 app.get('/',(req,res)=>{
