@@ -24,15 +24,30 @@ connectCloudinary()
 
 // middlewares
 app.use(express.json())
+const allowedOrigins = [
+    'http://localhost:3000',
+    'http://localhost:5173',
+    'http://localhost:5174',
+    'https://ordan-frontend.vercel.app',
+    'https://ordan-admin-olive.vercel.app',
+    /^https:\/\/.*\.vercel\.app$/
+]
+
 app.use(cors({
-    origin: [
-        'http://localhost:3000', 
-        'http://localhost:5173', 
-        'http://localhost:5174',
-        'https://ordan-frontend.vercel.app/',
-        'https://ordan-admin-olive.vercel.app/',
-        /^https:\/\/.*\.vercel\.app$/
-    ],
+    origin: (origin, callback) => {
+        if (!origin) return callback(null, true)
+
+        const normalizedOrigin = origin.replace(/\/$/, '')
+
+        const isAllowed = allowedOrigins.some((allowed) => {
+            if (allowed instanceof RegExp) return allowed.test(normalizedOrigin)
+            return allowed === normalizedOrigin
+        })
+
+        return isAllowed
+            ? callback(null, true)
+            : callback(new Error('Not allowed by CORS'))
+    },
     credentials: true
 }))
 
