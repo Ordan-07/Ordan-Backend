@@ -29,8 +29,8 @@ app.use(cors({
         'http://localhost:3000', 
         'http://localhost:5173', 
         'http://localhost:5174',
-        'https://ordan-frontend.vercel.app',
-        'https://ordan-admin.vercel.app',
+        'https://ordan-frontend.vercel.app/',
+        'https://ordan-admin-olive.vercel.app/',
         /^https:\/\/.*\.vercel\.app$/
     ],
     credentials: true
